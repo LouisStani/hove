@@ -1,6 +1,7 @@
 import os
 import sys
 from datetime import date
+from enum import Enum
 
 import mariadb
 
@@ -18,7 +19,7 @@ except mariadb.Error as e:
 
 cur = conn.cursor()
 
-def Insert(table: str, field: list[str], value: list[str | date]):
+def Insert(table: str, field: list[str], value: list[str | date | Enum]):
     fields = ""
     placeholder = ""
     for i, curr in enumerate(field):

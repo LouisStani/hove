@@ -1,3 +1,11 @@
+CREATE TABLE HEALTH
+(
+        ID INT AUTO_INCREMENT PRIMARY KEY,
+        timestamp DATE,
+        service VARCHAR(256),
+        state INT
+);
+
 CREATE TABLE PASSWORD
 (
 	ID INT AUTO_INCREMENT PRIMARY KEY,
