@@ -2,14 +2,14 @@ from datetime import UTC, datetime
 
 from fastapi import FastAPI
 
-from listener.db import Insert
 from listener.types import Password, Service
+from manager.db import insert_heath, insert_password
 
 app = FastAPI()
 
 @app.post("/health")
 async def health(service: Service):
-    Insert(
+    insert_heath(
         "HEALTH",
         ["timestamp", "service", "state"],
         [datetime.now(UTC).replace(tzinfo=None), Service.name, Service.state]
@@ -18,7 +18,7 @@ async def health(service: Service):
 
 @app.post("/password")
 async def update(password: Password):
-    Insert(
+    insert_password(
         "PASSWORD",
         ["timestamp", "hash"],
         [datetime.now(UTC).replace(tzinfo=None), Password.hash]
